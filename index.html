@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JP Reiss Environmental Group — Site Option D</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..500&family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0d1f1b; --ink-2:#14302a; --ink-3:#1d443b;
+  --paper:#f4f0e7; --bone:#e9e2d3; --line:#d5ccb9;
+  --text:#1b2623; --muted:#5d6a64;
+  --glow:#d9f26b; --rust:#b4552d;
+  --serif:"Fraunces",Georgia,serif; --sans:"Instrument Sans",system-ui,sans-serif; --mono:"IBM Plex Mono",ui-monospace,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{font-family:var(--sans);color:var(--text);background:var(--paper);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+.label{font-family:var(--mono);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase}
+h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.08;letter-spacing:-.015em}
+h2{font-size:clamp(2rem,4.4vw,3.3rem)}
+h2 em,h1 em{font-style:italic;font-weight:300}
+section{padding:110px 0}
+.sec-head{display:grid;grid-template-columns:1fr 1.25fr;gap:48px;align-items:end;margin-bottom:60px}
+.sec-head .label{color:var(--rust);display:block;margin-bottom:18px}
+.sec-head p{color:var(--muted);font-size:1.05rem;max-width:52ch}
+.btn{display:inline-flex;align-items:center;gap:10px;font:500 .95rem var(--sans);text-decoration:none;padding:14px 24px;border-radius:999px;border:1px solid transparent;cursor:pointer;transition:transform .2s,background .2s,color .2s,border-color .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn-glow{background:var(--glow);color:var(--ink)}
+.btn-ink{background:var(--ink);color:var(--paper)}
+.btn-ink:hover{background:var(--ink-3)}
+.btn-line{border-color:rgba(244,240,231,.35);color:var(--paper)}
+.btn-line:hover{border-color:var(--glow);color:var(--glow)}
+.btn-line-dark{border-color:var(--ink);color:var(--ink)}
+.btn-line-dark:hover{background:var(--ink);color:var(--paper)}
+.btn svg{width:16px;height:16px}
+:focus-visible{outline:2px solid var(--rust);outline-offset:3px}
+
+/* NAV */
+.nav{position:fixed;inset:0 0 auto 0;z-index:50;transition:background .3s,box-shadow .3s}
+.nav.scrolled{background:rgba(13,31,27,.92);backdrop-filter:blur(12px);box-shadow:0 1px 0 rgba(255,255,255,.06)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:72px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--paper)}
+.brand svg{width:34px;height:34px;flex:none}
+.brand b{font:500 1.08rem var(--serif);letter-spacing:-.01em;display:block;line-height:1.1}
+.brand small{font:400 .62rem var(--mono);letter-spacing:.16em;text-transform:uppercase;color:rgba(244,240,231,.6)}
+.nav ul{display:flex;gap:30px;list-style:none}
+.nav ul a{color:rgba(244,240,231,.78);text-decoration:none;font-size:.9rem;transition:color .2s}
+.nav ul a:hover{color:var(--glow)}
+.nav .btn{padding:10px 18px;font-size:.86rem}
+.burger{display:none;background:none;border:0;color:var(--paper);cursor:pointer;padding:8px}
+
+/* HERO */
+.hero{background:var(--ink);color:var(--paper);padding:150px 0 0;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:
+  radial-gradient(900px 500px at 78% 40%,rgba(217,242,107,.09),transparent 65%),
+  repeating-linear-gradient(0deg,transparent 0 39px,rgba(244,240,231,.035) 39px 40px),
+  repeating-linear-gradient(90deg,transparent 0 39px,rgba(244,240,231,.035) 39px 40px);pointer-events:none}
+.hero-grid{position:relative;display:grid;grid-template-columns:1.05fr 1fr;gap:40px;align-items:center}
+.hero .label{color:var(--glow);display:flex;align-items:center;gap:10px;margin-bottom:26px}
+.hero .label i{width:8px;height:8px;border-radius:50%;background:var(--glow);box-shadow:0 0 0 0 rgba(217,242,107,.6);animation:ping 2.2s infinite}
+@keyframes ping{70%{box-shadow:0 0 0 12px rgba(217,242,107,0)}100%{box-shadow:0 0 0 0 rgba(217,242,107,0)}}
+h1{font-size:clamp(2.7rem,6.2vw,5.1rem);margin-bottom:26px}
+h1 em{color:var(--glow)}
+.hero p.lede{font-size:1.14rem;color:rgba(244,240,231,.76);max-width:50ch;margin-bottom:34px}
+.cta-row{display:flex;flex-wrap:wrap;gap:14px}
+.scan{position:relative}
+.scan svg{width:100%;height:auto;display:block}
+.hs{cursor:pointer}
+.hs circle.ring{fill:none;stroke:var(--glow);stroke-width:1.2;opacity:.7;transform-box:fill-box;transform-origin:center;animation:ring 2.4s ease-out infinite}
+.hs circle.dot{fill:var(--glow)}
+.hs.on circle.dot{fill:#fff;stroke:var(--glow);stroke-width:3}
+.hs text{font:500 9px var(--mono);fill:var(--ink)}
+@keyframes ring{from{transform:scale(1);opacity:.8}to{transform:scale(2.6);opacity:0}}
+.beam{animation:beam 6s ease-in-out infinite}
+@keyframes beam{0%,100%{transform:translateY(0)}50%{transform:translateY(360px)}}
+.readout{border:1px solid rgba(244,240,231,.16);background:rgba(20,48,42,.72);backdrop-filter:blur(6px);border-radius:14px;padding:18px 20px;margin-top:-6px;min-height:132px}
+.readout .label{color:var(--glow);margin-bottom:8px;display:block}
+.readout h3{font-size:1.25rem;margin-bottom:6px}
+.readout p{font-size:.92rem;color:rgba(244,240,231,.75)}
+.creds{position:relative;margin-top:80px;border-top:1px solid rgba(244,240,231,.14);display:grid;grid-template-columns:repeat(5,1fr)}
+.creds div{padding:26px 20px 30px;border-right:1px solid rgba(244,240,231,.1)}
+.creds div:last-child{border-right:0}
+.creds b{font:400 1.7rem var(--serif);display:block;color:var(--paper)}
+.creds span{font:400 .68rem var(--mono);letter-spacing:.1em;text-transform:uppercase;color:rgba(244,240,231,.58)}
+
+/* ASSESSMENTS */
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card{background:#fbf9f3;border:1px solid var(--line);border-radius:18px;padding:30px;display:flex;flex-direction:column;transition:transform .25s,box-shadow .25s,border-color .25s}
+.card:hover{transform:translateY(-4px);box-shadow:0 18px 40px -22px rgba(13,31,27,.4);border-color:var(--ink)}
+.card .label{color:var(--rust);margin-bottom:34px}
+.card h3{font-size:1.6rem;margin-bottom:12px}
+.card p{color:var(--muted);font-size:.96rem;flex:1}
+.card .foot{margin-top:24px;padding-top:18px;border-top:1px dashed var(--line);font:400 .78rem var(--mono);color:var(--text)}
+.card.feature{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.card.feature p{color:rgba(244,240,231,.72)}
+.card.feature .label{color:var(--glow)}
+.card.feature .foot{border-color:rgba(244,240,231,.2);color:var(--glow)}
+.also{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:20px}
+.also div{padding:22px 26px;border:1px solid var(--line);border-radius:18px}
+.also h4{font:500 1.15rem var(--serif);margin-bottom:6px}
+.also p{font-size:.9rem;color:var(--muted)}
+
+/* PROCESS */
+.process{background:var(--bone)}
+.steps{display:grid;grid-template-columns:repeat(2,1fr);column-gap:56px;counter-reset:s}
+.step{display:grid;grid-template-columns:64px 1fr;gap:18px;padding:24px 0;border-top:1px solid var(--line)}
+.step .n{font:300 2.3rem var(--serif);color:var(--rust);line-height:1}
+.step h3{font:500 1.2rem var(--serif);margin-bottom:4px}
+.step p{font-size:.93rem;color:var(--muted)}
+.tag{display:inline-block;margin-top:9px;font:400 .66rem var(--mono);letter-spacing:.08em;text-transform:uppercase;padding:4px 9px;border-radius:999px;background:var(--ink);color:var(--glow)}
+.tag.soft{background:transparent;border:1px solid var(--ink-3);color:var(--ink-3)}
+
+/* TESTING */
+.tests{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.test{background:var(--paper);padding:30px;transition:background .25s}
+.test:hover{background:#fbf9f3}
+.test svg{width:40px;height:40px;margin-bottom:18px;stroke:var(--ink);fill:none;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+.test h3{font-size:1.35rem;margin-bottom:10px}
+.test p{font-size:.92rem;color:var(--muted);margin-bottom:16px}
+.test .tag{margin:0}
+.policy{margin-top:24px;display:grid;grid-template-columns:1.4fr 1fr;gap:20px}
+.policy div{border-radius:18px;padding:26px 30px}
+.policy .a{background:var(--ink);color:var(--paper)}
+.policy .a p{font:300 1.3rem/1.35 var(--serif)}
+.policy .b{border:1px solid var(--line)}
+.policy .b .label{color:var(--rust);display:block;margin-bottom:8px}
+
+/* ABOUT */
+.about{background:var(--ink);color:var(--paper)}
+.about-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:64px;align-items:start}
+.portrait{aspect-ratio:4/5;border-radius:18px;border:1px solid rgba(244,240,231,.18);background:
+  repeating-linear-gradient(135deg,rgba(244,240,231,.04) 0 12px,transparent 12px 24px),var(--ink-2);display:flex;align-items:flex-end;padding:22px;position:sticky;top:100px}
+.portrait{padding:0;overflow:hidden}
+.portrait img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;display:block}
+.about .label{color:var(--glow);display:block;margin-bottom:18px}
+.about h2{margin-bottom:24px}
+.about p{color:rgba(244,240,231,.78);margin-bottom:16px;max-width:60ch}
+.certs{margin-top:34px;border-top:1px solid rgba(244,240,231,.16)}
+.certs li{list-style:none;display:flex;justify-content:space-between;gap:20px;padding:15px 0;border-bottom:1px solid rgba(244,240,231,.16);font-size:.95rem}
+.certs code{font:400 .76rem var(--mono);color:var(--glow);white-space:nowrap}
+
+/* RESEARCH */
+.research-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:56px}
+.paper{display:block;text-decoration:none;padding:22px 0;border-top:1px solid var(--line);transition:padding .25s}
+.paper:hover{padding-left:12px}
+.paper time{font:400 .7rem var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--rust)}
+.paper h3{font-size:1.45rem;margin:6px 0}
+.paper p{font-size:.9rem;color:var(--muted)}
+.pods{background:var(--bone);border-radius:18px;padding:30px}
+.pods .label{color:var(--rust);display:block;margin-bottom:16px}
+.pods li{list-style:none;padding:14px 0;border-top:1px solid var(--line);font-size:.93rem}
+.pods li span{display:block;font:400 .68rem var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:3px}
+
+/* CONSULTING */
+.consult{background:var(--bone)}
+.plans{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.plan{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:36px;display:flex;flex-direction:column}
+.plan .label{color:var(--rust)}
+.plan .price{font:300 3.4rem var(--serif);margin:14px 0 4px;letter-spacing:-.02em}
+.plan .price small{font:400 .9rem var(--sans);color:var(--muted);letter-spacing:0}
+.plan ul{margin:20px 0 28px;flex:1}
+.plan li{list-style:none;padding:9px 0 9px 26px;border-top:1px solid var(--line);font-size:.94rem;position:relative}
+.plan li::before{content:"";position:absolute;left:2px;top:17px;width:10px;height:5px;border-left:1.5px solid var(--rust);border-bottom:1.5px solid var(--rust);transform:rotate(-45deg)}
+.plan .btn{align-self:flex-start}
+.resources{margin-top:56px}
+.resources h3{font-size:1.5rem;margin-bottom:18px}
+.res{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.res a{border:1px solid var(--ink);border-radius:14px;padding:18px;text-decoration:none;font-size:.92rem;font-weight:500;display:flex;flex-direction:column;justify-content:space-between;min-height:108px;transition:background .2s,color .2s}
+.res a:hover{background:var(--ink);color:var(--paper)}
+.res a span{font:400 .66rem var(--mono);letter-spacing:.1em;text-transform:uppercase;opacity:.65}
+
+/* CONTACT */
+.contact-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:64px}
+.contact h2{margin:18px 0 22px}
+.contact .label{color:var(--rust)}
+.who{margin-top:34px;border-top:1px solid var(--line)}
+.who div{padding:16px 0;border-bottom:1px solid var(--line)}
+.who span{display:block;font:400 .68rem var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.who b{font:500 1.15rem var(--serif)}
+form{background:#fbf9f3;border:1px solid var(--line);border-radius:18px;padding:34px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+form .full{grid-column:1/-1}
+form label{display:block;font-size:.82rem;font-weight:500;margin-bottom:6px}
+form label i{color:var(--rust);font-style:normal}
+input,select,textarea{width:100%;font:400 .95rem var(--sans);color:var(--text);padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--paper)}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--ink);box-shadow:0 0 0 3px rgba(13,31,27,.1)}
+textarea{min-height:96px;resize:vertical}
+details{border:1px dashed var(--line);border-radius:12px;padding:14px 16px}
+summary{cursor:pointer;font-weight:500;font-size:.92rem}
+details .inner{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
+#formnote{display:none;padding:14px 16px;border-radius:10px;background:var(--ink);color:var(--paper);font-size:.9rem}
+
+footer{background:var(--ink);color:rgba(244,240,231,.7);padding:60px 0 34px;font-size:.9rem}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:40px;padding-bottom:40px;border-bottom:1px solid rgba(244,240,231,.14)}
+footer h4{font:400 .68rem var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--glow);margin-bottom:14px}
+footer li{list-style:none;margin-bottom:8px}
+footer a{text-decoration:none}
+footer a:hover{color:var(--glow)}
+.fine{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;padding-top:24px;font:400 .7rem var(--mono);letter-spacing:.06em;color:rgba(244,240,231,.45)}
+
+.rv{opacity:0;transform:translateY(22px);transition:opacity .7s,transform .7s}
+.rv.in{opacity:1;transform:none}
+
+@media (max-width:960px){
+  section{padding:76px 0}
+  .nav ul{display:none;position:absolute;top:72px;left:0;right:0;background:var(--ink);flex-direction:column;gap:0;padding:8px 28px 20px}
+  .nav ul.open{display:flex}
+  .nav ul a{display:block;padding:12px 0;font-size:1rem}
+  .nav .btn{display:none}
+  .burger{display:block}
+  .hero{padding-top:118px}
+  .hero-grid,.sec-head,.about-grid,.research-grid,.contact-grid,.policy,.plans{grid-template-columns:1fr;gap:32px}
+  .sec-head{margin-bottom:40px}
+  .cards,.also,.tests{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr}
+  .creds{grid-template-columns:1fr 1fr}
+  .creds div{border-bottom:1px solid rgba(244,240,231,.1)}
+  .res{grid-template-columns:1fr 1fr}
+  .portrait{position:static;max-width:320px}
+  .foot-grid{grid-template-columns:1fr 1fr}
+  form{grid-template-columns:1fr;padding:24px}
+  details .inner{grid-template-columns:1fr}
+  .certs li{flex-direction:column;gap:2px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  .rv{opacity:1;transform:none}
+  html{scroll-behavior:auto}
+}
+
+/* ---- Option D additions ---- */
+.eyebrow{color:var(--rust);display:block;margin-bottom:18px}
+.bio{padding:96px 0}
+.bio-grid{display:grid;grid-template-columns:.72fr 1.28fr;gap:64px;align-items:start}
+.bio .portrait{position:static;background:var(--bone);border-color:var(--line)}
+.bio h2{margin-bottom:22px;font-size:clamp(1.9rem,3.6vw,2.8rem)}
+.bio p{color:var(--muted);margin-bottom:16px;max-width:64ch}
+.bio p mark{background:rgba(217,242,107,.55);color:var(--ink);padding:0 3px;border-radius:3px}
+.bio .certs{border-color:var(--line);margin-top:8px}
+.bio .certs li{border-color:var(--line)}
+.bio .certs code{color:var(--rust)}
+.bio .certs a{text-decoration:underline;text-underline-offset:3px}
+.bio details.creds-d{margin-top:26px;border:1px solid var(--line);border-radius:14px;padding:16px 20px;background:#fbf9f3}
+.bio details.creds-d summary{font-weight:600;font-size:.98rem}
+.incl-wrap{background:var(--ink);color:var(--paper)}
+.incl-wrap .sec-head p{color:rgba(244,240,231,.72)}
+.incl-wrap .eyebrow{color:var(--glow)}
+.incl{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid rgba(244,240,231,.2);border-radius:18px;overflow:hidden;position:relative}
+.incl>div{padding:32px 30px;border-right:1px solid rgba(244,240,231,.14)}
+.incl>div:last-child{border-right:0}
+.incl .label{color:var(--glow);display:block;margin-bottom:22px}
+.incl h3{font-size:1.45rem;margin-bottom:12px}
+.incl p{font-size:.95rem;color:rgba(244,240,231,.76)}
+.incl-note{margin-top:18px;font:400 .74rem var(--mono);letter-spacing:.08em;text-transform:uppercase;color:rgba(244,240,231,.6);text-align:center}
+.card details{margin-top:18px;border:0;padding:0;border-top:1px dashed var(--line);border-radius:0}
+.card details summary{padding-top:14px;font-size:.88rem;font-weight:600}
+.card details ul{margin:10px 0 0 18px}
+.card details li{font-size:.9rem;color:var(--muted);margin-bottom:5px}
+.card .notinc{margin-top:10px;font-size:.86rem;flex:none}
+.card .best{margin-top:14px;font-size:.88rem;color:var(--text)}
+.card .best b{font-weight:600}
+.card.feature details{border-color:rgba(244,240,231,.2)}
+.card.feature details li{color:rgba(244,240,231,.72)}
+.card.feature .best{color:var(--paper)}
+.card .go{margin-top:20px;font-size:.9rem;font-weight:600;text-decoration:none;border-bottom:1px solid currentColor;align-self:flex-start;padding-bottom:2px}
+.price-line{margin-top:22px;padding:18px 24px;border:1px solid var(--line);border-radius:14px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;font-size:.95rem;color:var(--muted)}
+.price-line b{font:500 1.2rem var(--serif);color:var(--text)}
+/* accordion */
+.acc{border-top:1px solid var(--line);max-width:920px}
+.acc-item{border-bottom:1px solid var(--line)}
+.acc-btn{width:100%;display:grid;grid-template-columns:58px 1fr auto 22px;gap:14px;align-items:center;background:none;border:0;padding:17px 4px;cursor:pointer;text-align:left;font:inherit;color:inherit}
+.acc-btn .n{font:300 1.7rem var(--serif);color:var(--rust);line-height:1}
+.acc-btn h3{font:500 1.16rem var(--serif)}
+.acc-btn .tag{margin:0}
+.acc-btn .chev{width:10px;height:10px;border-right:1.5px solid var(--ink);border-bottom:1.5px solid var(--ink);transform:rotate(45deg);transition:transform .25s;justify-self:center}
+.acc-btn[aria-expanded=true] .chev{transform:rotate(-135deg)}
+.acc-btn:hover h3{color:var(--rust)}
+.acc-panel{display:none;padding:0 4px 20px 76px;color:var(--muted);font-size:.96rem;max-width:70ch}
+.acc-panel.open{display:block}
+.acc-panel ul{margin:8px 0 0 18px}
+.acc-panel li{margin-bottom:4px}
+.acc-note{margin-top:16px;font-size:.88rem;color:var(--muted)}
+.process-grid{display:grid;grid-template-columns:1fr;gap:0}
+/* testing */
+.tg{display:grid;grid-template-columns:.9fr 1.1fr;gap:28px;align-items:start}
+.tg-list{border-top:1px solid var(--line)}
+.tg-btn{width:100%;display:flex;justify-content:space-between;align-items:center;gap:14px;background:none;border:0;border-bottom:1px solid var(--line);padding:18px 14px;cursor:pointer;text-align:left;font:500 1.25rem var(--serif);color:var(--text);transition:background .2s,padding .2s}
+.tg-btn small{font:400 .68rem var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+.tg-btn[aria-selected=true]{background:var(--ink);color:var(--paper);padding-left:22px}
+.tg-btn[aria-selected=true] small{color:var(--glow)}
+.tg-inline{display:none;padding:14px 14px 20px;font-size:.94rem;color:var(--muted);border-bottom:1px solid var(--line)}
+.tg-panel{position:sticky;top:96px;background:#fbf9f3;border:1px solid var(--line);border-radius:18px;padding:36px;min-height:300px}
+.tg-panel .label{color:var(--rust);display:block;margin-bottom:14px}
+.tg-panel h3{font-size:2rem;margin-bottom:14px}
+.tg-panel p{color:var(--muted);margin-bottom:20px}
+/* research */
+.pub{padding:20px 0;border-top:1px solid var(--line)}
+.pub .label{color:var(--rust)}
+.pub h3{font-size:1.3rem;margin:6px 0}
+.pub p{font-size:.9rem;color:var(--muted)}
+.pods a{text-decoration:none;display:block}
+.pods a:hover{color:var(--rust)}
+.pods h3{font-size:1.5rem;margin-bottom:6px}
+.pods>p{font-size:.92rem;color:var(--muted);margin-bottom:10px}
+/* recommendations */
+.recs{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.rec{border:1px solid var(--ink);border-radius:14px;padding:18px;background:none;text-align:left;font:500 1rem var(--sans);color:var(--text);cursor:pointer;display:flex;flex-direction:column;justify-content:space-between;min-height:118px;transition:background .2s,color .2s}
+.rec:hover{background:var(--ink);color:var(--paper)}
+.rec span{font:400 .66rem var(--mono);letter-spacing:.1em;text-transform:uppercase;opacity:.65}
+.rec em{font-style:normal;font-size:.8rem;opacity:.7}
+.disclaimer{margin-top:18px;font-size:.82rem;color:var(--muted);max-width:90ch}
+dialog{margin:auto;border:0;border-radius:18px;padding:0;max-width:600px;width:calc(100% - 40px);background:var(--paper);color:var(--text);box-shadow:0 30px 80px -20px rgba(0,0,0,.5)}
+dialog::backdrop{background:rgba(13,31,27,.6);backdrop-filter:blur(3px)}
+.dlg{padding:34px 36px 30px}
+.dlg .label{color:var(--rust);display:block;margin-bottom:10px}
+.dlg h3{font-size:1.8rem;margin-bottom:14px}
+.dlg p{color:var(--muted);margin-bottom:12px;font-size:.96rem}
+.dlg ul{margin:0 0 14px 20px;color:var(--muted);font-size:.95rem}
+.dlg li{margin-bottom:5px}
+.dlg a{text-decoration:underline;text-underline-offset:3px}
+.dlg-foot a{text-decoration:none}
+.dlg-foot{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px}
+.dlg-x{position:absolute;top:14px;right:16px;background:none;border:0;font-size:1.6rem;line-height:1;cursor:pointer;color:var(--muted);padding:6px}
+/* consulting band */
+.band{background:var(--ink);color:var(--paper);border-radius:18px;padding:40px 44px;display:grid;grid-template-columns:1.4fr auto;gap:30px;align-items:center;margin-top:56px}
+.band h3{font-size:1.9rem;margin-bottom:8px}
+.band p{color:rgba(244,240,231,.74);max-width:60ch}
+/* contact tabs */
+.tabs{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--ink);border-radius:999px;overflow:hidden;margin-bottom:6px}
+.tabs button{background:none;border:0;padding:12px 10px;font:500 .9rem var(--sans);cursor:pointer;color:var(--text)}
+.tabs button[aria-selected=true]{background:var(--ink);color:var(--paper)}
+.pane{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.pane[hidden]{display:none}
+.pane .full{grid-column:1/-1}
+.picks{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.picks.t{grid-template-columns:repeat(4,1fr)}
+.picks button{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:10px 4px;font:400 .86rem var(--sans);cursor:pointer;color:var(--text)}
+.picks button[aria-pressed=true]{background:var(--glow);border-color:var(--ink)}
+.hint{font-size:.84rem;color:var(--muted)}
+@media (max-width:960px){
+  .bio{padding:70px 0}
+  .bio-grid,.tg{grid-template-columns:1fr;gap:28px}
+  .bio .portrait{max-width:260px}
+  .incl{grid-template-columns:1fr}
+  .incl>div{border-right:0;border-bottom:1px solid rgba(244,240,231,.14)}
+  .incl>div:last-child{border-bottom:0}
+  .recs{grid-template-columns:1fr 1fr}
+  .tg-panel{display:none}
+  .tg-btn[aria-selected=true]+.tg-inline{display:block}
+  .tg-btn[aria-selected=true]{padding-left:14px}
+  .acc-btn{grid-template-columns:44px 1fr 18px}
+  .acc-btn .tag{display:none}
+  .acc-panel{padding-left:58px}
+  .band{grid-template-columns:1fr;padding:30px 26px}
+  .pane{grid-template-columns:1fr}
+  .picks{grid-template-columns:repeat(3,1fr)}
+  .picks.t{grid-template-columns:repeat(2,1fr)}
+  .dlg{padding:30px 24px 24px}
+}
+</style>
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="JP Reiss Environmental Group, home">
+      <svg viewBox="0 0 34 34" fill="none" aria-hidden="true"><path d="M17 3 3 14v17h28V14L17 3Z" stroke="#f4f0e7" stroke-width="1.5" stroke-linejoin="round"/><circle cx="17" cy="20" r="5.5" stroke="#d9f26b" stroke-width="1.5"/><circle cx="17" cy="20" r="1.6" fill="#d9f26b"/></svg>
+      <span><b>JP Reiss</b><small>Environmental Group</small></span>
+    </a>
+    <ul id="menu">
+      <li><a href="#about">About Joe</a></li>
+      <li><a href="#assessments">Assessments</a></li>
+      <li><a href="#process">Process</a></li>
+      <li><a href="#testing">Testing</a></li>
+      <li><a href="#research">Research</a></li>
+      <li><a href="#recommendations">Recommendations</a></li>
+    </ul>
+    <a class="btn btn-glow" href="#contact" data-tabgo="call">Schedule intake call</a>
+    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 7h18M3 12h18M3 17h18"/></svg></button>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <span class="label"><i></i>Indoor environmental assessments</span>
+        <h1>Is your home affecting <em>your health?</em></h1>
+        <p class="lede">Joseph P. Reiss, Jr. performs deep-dive assessments to investigate the hidden conditions inside buildings that may affect occupant health, including mold, bacteria and other biotoxins, and helps create a clear path forward.</p>
+        <div class="cta-row">
+          <a class="btn btn-glow" href="#contact" data-tabgo="call">Schedule a 15-minute intake call <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+          <a class="btn btn-line" href="#contact" data-tabgo="req">Request an assessment</a>
+        </div>
+      </div>
+      <div class="scan">
+        <svg viewBox="0 0 520 440" role="img" aria-label="Cross-section of a house with five areas an assessment examines">
+          <defs>
+            <clipPath id="houseclip"><path d="M260 40 60 150h30v280h340V150h30L260 40Z"/></clipPath>
+            <linearGradient id="beamg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#d9f26b" stop-opacity="0"/><stop offset="1" stop-color="#d9f26b" stop-opacity=".28"/></linearGradient>
+            <pattern id="soil" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(40)"><path d="M0 0v10" stroke="#f4f0e7" stroke-opacity=".14"/></pattern>
+          </defs>
+          <rect x="0" y="352" width="90" height="88" fill="url(#soil)"/><rect x="430" y="352" width="90" height="88" fill="url(#soil)"/>
+          <path d="M0 352h90M430 352h90" stroke="#f4f0e7" stroke-opacity=".5"/>
+          <g stroke="#f4f0e7" stroke-width="1.4" fill="none" stroke-linejoin="round" stroke-linecap="round">
+            <path d="M260 40 60 150h400L260 40Z"/>
+            <path d="M90 150v280h340V150"/>
+            <path d="M102 150v202M418 150v202" stroke-opacity=".45"/>
+            <path d="M90 250h340M90 352h340"/>
+            <path d="M270 150v100M230 250v102" stroke-opacity=".7"/>
+            <path d="M230 300v52" stroke-width="3" stroke-opacity=".0"/>
+            <!-- attic joists -->
+            <path d="M130 150l40-22M390 150l-40-22M260 40v40" stroke-opacity=".3"/>
+            <!-- windows -->
+            <rect x="140" y="180" width="54" height="44"/><path d="M167 180v44M140 202h54" stroke-opacity=".5"/>
+            <rect x="130" y="280" width="64" height="48"/><path d="M162 280v48" stroke-opacity=".5"/>
+            <!-- bath -->
+            <path d="M340 236h64v-14q0-6-6-6h-52q-6 0-6 6v14ZM396 216v-26q0-8-8-8t-8 8"/>
+            <!-- door -->
+            <path d="M262 352v-70h36v70"/><circle cx="291" cy="320" r="1.6" fill="#f4f0e7"/>
+            <!-- hvac -->
+            <rect x="330" y="384" width="56" height="38" rx="3"/><path d="M340 396h36M340 404h36M340 412h36" stroke-opacity=".5"/>
+            <path d="M352 384V262h12v122M352 270h-60v-10h132v10h-60" stroke-opacity=".8"/>
+          </g>
+          <!-- moisture -->
+          <g fill="#d9f26b" opacity=".75"><circle cx="110" cy="372" r="1.6"/><circle cx="118" cy="384" r="1.6"/><circle cx="108" cy="396" r="1.6"/><circle cx="122" cy="404" r="1.6"/><circle cx="112" cy="414" r="1.6"/><circle cx="130" cy="418" r="1.6"/><circle cx="144" cy="422" r="1.6"/></g>
+          <!-- beam -->
+          <g clip-path="url(#houseclip)"><g class="beam"><rect x="40" y="10" width="440" height="50" fill="url(#beamg)"/><path d="M40 60h440" stroke="#d9f26b" stroke-width="1.2"/></g></g>
+          <!-- hotspots -->
+          <g class="hs on" data-k="attic" tabindex="0" role="button" aria-label="Attic"><circle class="ring" cx="260" cy="112" r="9"/><circle class="dot" cx="260" cy="112" r="9"/><text x="260" y="115" text-anchor="middle">1</text></g>
+          <g class="hs" data-k="wall" tabindex="0" role="button" aria-label="Wall cavities"><circle class="ring" cx="96" cy="210" r="9"/><circle class="dot" cx="96" cy="210" r="9"/><text x="96" y="213" text-anchor="middle">2</text></g>
+          <g class="hs" data-k="bath" tabindex="0" role="button" aria-label="Kitchens and baths"><circle class="ring" cx="372" cy="200" r="9"/><circle class="dot" cx="372" cy="200" r="9"/><text x="372" y="203" text-anchor="middle">3</text></g>
+          <g class="hs" data-k="hvac" tabindex="0" role="button" aria-label="HVAC and ductwork"><circle class="ring" cx="358" cy="310" r="9"/><circle class="dot" cx="358" cy="310" r="9"/><text x="358" y="313" text-anchor="middle">4</text></g>
+          <g class="hs" data-k="base" tabindex="0" role="button" aria-label="Basement and crawlspace"><circle class="ring" cx="170" cy="392" r="9"/><circle class="dot" cx="170" cy="392" r="9"/><text x="170" y="395" text-anchor="middle">5</text></g>
+        </svg>
+        <div class="readout" aria-live="polite">
+          <span class="label" id="ro-k">Zone 1 of 5</span>
+          <h3 id="ro-t">Attic and roof line</h3>
+          <p id="ro-p">Roof leaks, poor ventilation and condensation often start here, out of sight, and work downward.</p>
+        
+        </div>
+      </div>
+    </div>
+
+    <div class="creds">
+      <div><b>30+ years</b><span>Construction &amp; environmental science</span></div>
+      <div><b>CMI</b><span>Certified Microbial Investigator, ACAC</span></div>
+      <div><b>CIEC</b><span>Certified Indoor Environmental Consultant</span></div>
+      <div><b>NYS</b><span>Licensed Mold Assessor</span></div>
+      <div><b>ISEAI</b><span>Listing member</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="bio" id="about">
+  <div class="wrap bio-grid">
+    <figure class="portrait rv"><img src="assets/joe-reiss.jpg" alt="Joseph P. Reiss, Jr." width="952" height="1006"></figure>
+    <div class="rv">
+      <span class="label eyebrow">About Joseph P. Reiss, Jr.</span>
+      <h2>Over 30 years of hands-on <em>construction &amp; environmental science.</em></h2>
+      <p>Joseph P. Reiss, Jr. is an Indoor Environmental Professional (IEP) with more than three decades of hands-on expertise in construction, indoor environmental assessments and remediation, and indoor air quality.</p>
+      <p>Joe specializes in identifying and resolving complex and abnormal indoor conditions through his customized deep-dive environmental assessment program, helping homeowners, families, and healthcare practitioners understand how hidden building conditions can affect sensitive individuals. Using science-based investigative processes and specialized detection instruments, including a protimeter, hygrometer, and infrared imaging, he pinpoints hidden reservoirs linked to mold, bacteria, and biotoxins.</p>
+      <p>Through <strong>JP Reiss Environmental Group</strong>, Joe serves clients across the East Coast and beyond with one clear mission: uncover root causes and deliver practical, lasting solutions that improve indoor air quality and quality of life.</p>
+      <details class="creds-d" id="credsd">
+        <summary>Credentials &amp; memberships</summary>
+        <ul class="certs">
+          <li><span><a href="https://www.acac.org/moldinspectioncertification">Certified Microbial Investigator (CMI)</a>, American Council for Accredited Certification</span><code>#1901013</code></li>
+          <li><span><a href="https://www.acac.org/indoorairqualitycertification">Certified Indoor Environmental Consultant (CIEC)</a></span><code>#1901006</code></li>
+          <li><span>New York State Licensed Mold Assessor (CMA)</span><code>#25-64IVR-SHMO</code></li>
+          <li><span><a href="https://dol.ny.gov/mold-program">NYSDOL Licensed Mold Assessment Contractor</a></span><code>#26-6AP16-SHMO</code></li>
+          <li><span>Accredited through the <a href="https://www.cesb.org/accreditation-guidelines">Council of Engineering &amp; Scientific Specialty Boards</a></span><code>CESB</code></li>
+          <li><span>Listing member, <a href="https://iseai.org/">International Society for Environmentally Acquired Illness</a>, founded to reduce the human suffering caused by environmentally acquired illnesses through clinical practice, education, and research</span><code>ISEAI</code></li>
+        </ul>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section class="incl-wrap" id="deep-dive">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div><span class="label eyebrow">The deep-dive assessment</span><h2>One visit. <em>Three layers of investigation.</em></h2></div>
+      <p>These aren’t separate services. Every assessment looks at the indoor environment, the building itself, and what the findings mean for the people who live there.</p>
+    </div>
+    <div class="incl rv">
+      <div><span class="label">Part 1 of every visit</span><h3>Indoor environmental assessment</h3><p>A deep-dive physical evaluation using moisture instrumentation, thermal imaging, pressure diagnostics, and selective lab sampling to confirm or rule out abnormal indoor conditions.</p></div>
+      <div><span class="label">Part 2 of every visit</span><h3>Building &amp; product analysis</h3><p>Evaluating exterior water management systems, indoor moisture management, HVAC distribution, and building materials to pinpoint how moisture enters the structure and sustains microbial growth.</p></div>
+      <div><span class="label">Part 3 of every visit</span><h3>Health impact analysis &amp; root causes</h3><p>Connecting environmental findings with occupant sensitivities, without offering medical diagnosis, and laying out root causes with a clear, prioritized path forward.</p></div>
+    </div>
+    <p class="incl-note">Included together in every assessment</p>
+  </div>
+</section>
+
+<section id="assessments">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div><span class="label">How we can help</span><h2>The right assessment. <em>For your situation.</em></h2></div>
+      <p>From an on-site investigation to a remote conversation, start with the service that fits your needs.</p>
+    </div>
+    <div class="cards">
+      <article class="card feature rv"><span class="label">On site</span><h3>Field assessment</h3><p>A hands-on evaluation of the property and building conditions, both exterior and interior.</p><p class="best"><b>Best for:</b> homes with suspected mold, water damage, odors, or unexplained health concerns.</p>
+        <details><summary>What’s included</summary><ul><li>Comprehensive walkthrough focused on your areas of concern</li><li>Ventilation system located and assessed</li><li>Post-inspection follow-up email with details on next steps</li><li>Lab results call (if samples taken)</li><li>Written report and report call (if samples taken)</li></ul><p class="notinc"><b>Not included:</b> sampling and lab analysis. Joe may recommend samples during the visit. They are quoted separately and only proceed with your approval.</p></details>
+        <a class="go" href="#contact" data-tabgo="req" data-prefill="Field assessment">Request a field assessment</a></article>
+      <article class="card rv"><span class="label">Remote</span><h3>Virtual assessment</h3><p>Connect with Joe remotely to talk through your concerns, review what you’re seeing, and decide on the right next step.</p><p class="best"><b>Best for:</b> clients outside the travel area, those who prefer a video assessment to an in-person visit, and those who want to perform their own inspection led by a professional.</p>
+        <details><summary>What’s included</summary><ul><li>Video consultation with Joe</li><li>Review of photos, history, and any existing reports</li><li>Guidance on whether on-site testing is needed</li></ul></details>
+        <a class="go" href="#contact" data-tabgo="req" data-prefill="Virtual assessment">Request a virtual assessment</a></article>
+      <article class="card rv"><span class="label">Property decisions</span><h3>Sales &amp; rental assessment</h3><p>Environmental insight before you buy, sell, or sign a lease, so you understand a property before you commit.</p><p class="best"><b>Best for:</b> anyone looking to buy or rent a home who is unsure of its conditions, and time-sensitive turnarounds during an inspection period.</p>
+        <details><summary>What’s included</summary><ul><li>Assessment scheduled around your inspection or closing timeline</li><li>Evaluation of visible and hidden moisture and mold conditions</li><li>Findings you can use in your decision</li></ul></details>
+        <a class="go" href="#contact" data-tabgo="req" data-prefill="Sales or rental assessment">Talk about a property</a></article>
+    </div>
+    <div class="price-line rv"><b>Field assessment packages starting at $1,295</b><span>Each assessment is scoped to the property: size, location, and residential or commercial use.</span></div>
+  </div>
+</section>
+
+<section class="process" id="process">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div><span class="label">The process</span><h2>What happens, <em>start to finish.</em></h2></div>
+      <p>Ten steps, in order. Select any step to see what it involves. Reminders and updates go out automatically along the way.</p>
+    </div>
+    <div class="acc rv">
+<div class="acc-item"><button class="acc-btn" aria-expanded="false" aria-controls="st1"><span class="n">01</span><h3>Schedule an intake call</h3><span class="tag soft">15 minutes</span><span class="chev" aria-hidden="true"></span></button><div class="acc-panel" id="st1"><p>Pick a weekday morning time online for a 15-minute intake call. Tell us what you’re seeing and we’ll confirm whether an assessment is the right step.</p></div></div>
+<div class="acc-item"><button class="acc-btn" aria-expanded="false" aria-controls="st2"><span class="n">02</span><h3>Confirm your assessment</h3><span class="tag soft">Link from Allison</span><span class="chev" aria-hidden="true"></span></button><div class="acc-panel" id="st2"><p>We recommend the right assessment for your situation and confirm scope. Allison then sends your service agreement, already filled in with your details, along with a link to book your assessment date. Once your date is on the calendar you receive a payment link, and the assessment is paid before the visit.</p></div></div>
+<div class="acc-item"><button class="acc-btn" aria-expanded="false" aria-controls="st3"><span class="n">03</span><h3>Prepare your home</h3><span class="tag soft">Reminder sent</span><span class="chev" aria-hidden="true"></span></button><div class="acc-panel" id="st3"><p>A few simple steps make the results more accurate:</p><ul><li>Keep all windows closed for at least 24 hours beforehand</li><li>Turn off all air purifiers before the assessment begins</li><li>Clear everything from under sink cabinets so they can be inspected</li><li>Don’t schedule a house cleaning service on the day of the inspection</li></ul></div></div>
+<div class="acc-item"><button class="acc-btn" aria-expanded="false" aria-controls="st4"><span class="n">04</span><h3>Assessment day</h3><span class="tag soft">Arrival reminder</span><span class="chev" aria-hidden="true"></span></button><div class="acc-panel" id="st4"><p>Joe performs a deep-dive evaluation of the home, its building systems and the areas of concern, and recommends sampling based on what he finds. Nothing is sampled without your full understanding and approval.</p></div></div>
+<div class="acc-item"><button class="acc-btn" aria-expanded="false" aria-controls="st5"><span class="n">05</span><h3>Confirm testing*</h3><span class="tag" style="visibility:hidden"></span><span class="chev" aria-hidden="true"></span></button><div class="acc-panel" id="st5"><p>If Joe recommended sampling, confirm which samples you want submitted for analysis and pay the testing invoice.</p></div></div>
+<div class="acc-item"><button class="acc-btn" aria-expanded="false" aria-controls="st6"><span class="n">06</span><h3>Samples go to the lab*</h3><span class="tag soft">Full assessments</span><span class="chev" aria-hidden="true"></span></button><div class="acc-panel" id="st6"><p>Once testing is confirmed and paid, samples are sent to the lab and you receive a post-assessment summary of what to expect next.</p></div></div>
+<div class="acc-item"><button class="acc-btn" aria-expanded="false" aria-controls="st7"><span class="n">07</span><h3>Lab results*</h3><span class="tag soft">Booking link</span><span class="chev" aria-hidden="true"></span></button><div class="acc-panel" id="st7"><p>Results are sent to you with a link to book a 30-minute results call with Joe.</p></div></div>
+<div class="acc-item"><button class="acc-btn" aria-expanded="false" aria-controls="st8"><span class="n">08</span><h3>Report in progress*</h3><span class="tag soft">Status update</span><span class="chev" aria-hidden="true"></span></button><div class="acc-panel" id="st8"><p>We’ll let you know while your written report is being finalized.</p></div></div>
+<div class="acc-item"><button class="acc-btn" aria-expanded="false" aria-controls="st9"><span class="n">09</span><h3>Written report*</h3><span class="tag soft">Booking link</span><span class="chev" aria-hidden="true"></span></button><div class="acc-panel" id="st9"><p>Your report arrives with root causes and practical next steps, plus a link to book a 30-minute report call to walk through it.</p></div></div>
+<div class="acc-item"><button class="acc-btn" aria-expanded="false" aria-controls="st10"><span class="n">10</span><h3>Ongoing support</h3><span class="tag" style="visibility:hidden"></span><span class="chev" aria-hidden="true"></span></button><div class="acc-panel" id="st10"><p>If you’d like Joe involved through remediation and beyond, continue with consulting by the hour or on retainer.</p></div></div>
+    </div>
+    <p class="acc-note rv">* These steps apply only when samples are taken.</p>
+  </div>
+</section>
+
+<section id="testing">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div><span class="label">Testing guide</span><h2>The tests, and <em>what each one tells you.</em></h2></div>
+      <p>These sampling methods may be recommended based on inspection findings and environmental conditions. The type and number of samples are determined during the assessment, and sampling only proceeds with your full understanding and approval.</p>
+    </div>
+    <div class="tg rv">
+      <div class="tg-list" role="tablist" aria-label="Sampling methods">
+<button class="tg-btn" role="tab" aria-selected="true" data-i="0">Air sampling<small>Up to 1 week</small></button><div class="tg-inline">Used selectively. Samples are collected from ambient areas within the home, within wall, floor or ceiling cavities and other isolated spaces to detect hidden mold potentially caused by moisture issues. Air sampling offers a moment-in-time snapshot and may not always confirm abnormal conditions.</div>
+<button class="tg-btn" role="tab" aria-selected="false" data-i="1">Surface sampling<small>Up to 1 week</small></button><div class="tg-inline">Swab samples are collected from visible areas of suspected mold growth to confirm contamination sources in specific locations.</div>
+<button class="tg-btn" role="tab" aria-selected="false" data-i="2">ERMI<small>1–2 weeks</small></button><div class="tg-inline">Analyzes settled dust from living areas, contents and ventilation systems to identify and quantify specific mold species. Ideal for detecting cross-contamination and water-damage-related mold types, especially in environments affecting immunocompromised individuals.</div>
+<button class="tg-btn" role="tab" aria-selected="false" data-i="3">Mycotoxin sampling<small>Up to 2 weeks</small></button><div class="tg-inline">Detects five groups of toxic compounds produced by molds: trichothecenes, gliotoxins, aflatoxins, ochratoxin A and zearalenone. These can severely impact health, especially in sensitive populations.</div>
+<button class="tg-btn" role="tab" aria-selected="false" data-i="4">Endotoxin sampling<small>Up to 2 weeks</small></button><div class="tg-inline">Identifies toxic components from the outer membranes of Gram-negative bacteria, often inhaled or ingested. Health effects vary based on dosage and exposure route.</div>
+<button class="tg-btn" role="tab" aria-selected="false" data-i="5">Actinobacteria sampling<small>Up to 2 weeks</small></button><div class="tg-inline">Targets actinomycetes, bacteria commonly found in water-damaged buildings. A scoring system compares levels to those typically found in non-damaged structures.</div>
+      </div>
+      <div class="tg-panel" aria-live="polite"><span class="label" id="tg-r"></span><h3 id="tg-t"></h3><p id="tg-d"></p><span class="tag soft">Hover or select a test</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="research" style="background:var(--bone)">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div><span class="label">Research &amp; media</span><h2>Published work, <em>not just opinions.</em></h2></div>
+      <p>Joe actively contributes to scientific literature on environmental toxins, mycotoxins, and neurological health, and regularly shares practical homeowner guidance on national health podcasts.</p>
+    </div>
+    <div class="research-grid">
+      <div class="rv">
+        <div class="pub"><span class="label">Feb 9, 2025 · Co-authored review</span><h3>Epilepsy and Heavy Metals, a Known but Overlooked Association</h3><p>Literature review examining environmental heavy metal exposure pathways and neurological susceptibility.</p></div>
+        <div class="pub"><span class="label">Mar 23, 2024 · Research commentary</span><h3>Are Environmental Toxins Fueling Sjogren’s Disease?</h3><p>Exploring environmental triggers and indoor biotoxin burdens in autoimmune and chronic inflammatory conditions.</p></div>
+        <div class="pub"><span class="label">Oct 17, 2023 · Journal of Integrative Science</span><h3>The Hidden Link Between Mold Exposure and Brain Health</h3><p>Examining how water-damaged indoor environments and microbial metabolites may affect cognitive and neurological function.</p></div>
+        <div class="pub"><span class="label">Oct 16, 2023 · Journal of Integrative Neuroscience</span><h3>Invisible Threats: How Mycotoxins Disrupt Brain Development and Behavior</h3><p>Co-authored by Mojtaba Ehsanifar, Akram Gholami, and Joseph P. Reiss.</p></div>
+        <p style="margin-top:18px"><a class="btn btn-line-dark" href="https://www.josephreissjr.com/blog">Read the research library</a></p>
+      </div>
+      <aside class="pods rv" style="background:var(--paper)">
+        <span class="label">Podcast appearances</span>
+        <h3>Hear Joe explain it <em>in his own words.</em></h3>
+        <p>Listen before you book a call.</p>
+        <ul>
+          <li><a href="https://podcasts.apple.com/us/podcast/mold-testing-ermi-and-how-to-choose-a/id1745526382?i=1000727192228"><span>Hey, You’re Gonna Be OK</span>Mold Testing, ERMI, and How to Choose a Professional Inspector &amp; Remediation Team ↗</a></li>
+          <li><a href="https://podcasts.apple.com/us/podcast/ep-194-when-water-turns-toxic-mold-floods-and-how-to/id1612081247?i=1000730588623"><span>The Smartest Doctor in the Room · Ep. 194</span>When Water Turns Toxic: Mold, Floods, and How to Protect Your Home ↗</a></li>
+          <li><a href="https://podcasts.apple.com/us/podcast/ep-178-is-your-home-making-you-sick-mold-detection/id1612081247?i=1000709113571"><span>The Smartest Doctor in the Room · Ep. 178</span>Is Your Home Making You Sick? Mold Detection &amp; Prevention Tips ↗</a></li>
+          <li><a href="https://podcasts.apple.com/us/podcast/ep-61-toxic-mold-is-your-home-killing-you/id1612081247?i=1000552460302"><span>The Smartest Doctor in the Room · Ep. 61</span>Toxic Mold: Is Your Home Killing You? ↗</a></li>
+        </ul>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section id="recommendations">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div><span class="label">Recommendations</span><h2>Joe’s recommendations for <em>better indoor air quality.</em></h2></div>
+      <p>The products and providers Joe points his own clients to. Select one to see his guidance.</p>
+    </div>
+    <div class="recs rv">
+<button class="rec" data-dlg="rem"><span>Professionals</span>Finding a remediator<em>Open ↗</em></button>
+<button class="rec" data-dlg="deh"><span>Moisture control</span>Dehumidifiers<em>Open ↗</em></button>
+<button class="rec" data-dlg="pur"><span>Air quality</span>Air purifiers<em>Open ↗</em></button>
+<button class="rec" data-dlg="vac"><span>Cleaning</span>True HEPA vacuums<em>Open ↗</em></button>
+<button class="rec" data-dlg="cln"><span>Cleaning</span>Cleaning solutions<em>Open ↗</em></button>
+<button class="rec" data-dlg="wel"><span>Air protection</span>WelEssence<em>Open ↗</em></button>
+<button class="rec" data-dlg="pyu"><span>Air purification</span>Pyure hydroxyl units<em>Open ↗</em></button>
+    </div>
+    <p class="disclaimer rv">These recommendations come from Joe’s professional experience in the field. He provides no guarantee of results for any product, and they are not a substitute for the advice of a medical practitioner. Follow each product’s instructions for best results.</p>
+    <div class="band rv" id="consulting"><div><h3>Keep Joe <em>in your corner.</em></h3><p>A full assessment includes your results call, written report and report call. If you’d like Joe involved after that, or need an expert on a project, consulting is available by the hour or on retainer.</p></div><a class="btn btn-glow" href="#contact" data-tabgo="req" data-prefill="Consulting on a project">Ask about consulting</a></div>
+  </div>
+</section>
+
+<section class="contact" id="contact" style="background:var(--bone)">
+  <div class="wrap contact-grid">
+    <div class="rv">
+      <span class="label">Get started</span>
+      <h2>Start with <em>a conversation.</em></h2>
+      <p>Schedule a 15-minute intake call, or send us the details and we’ll recommend the right assessment.</p>
+      <div class="who">
+        <div><span>Scheduling</span><b>Allison</b><br>Scheduling &amp; Activity Coordinator</div>
+        <div><span>Email</span><b><a href="mailto:info@jpreissjr.com">info@jpreissjr.com</a></b></div>
+        <div><span>Payment</span>Cash, Zelle, Venmo and checks</div>
+        <div><span>Assessment dates</span>Once your assessment is confirmed, Allison sends you a link to book the date.</div>
+      </div>
+    </div>
+    <form id="req" class="rv" novalidate>
+      <div class="tabs" role="tablist"><button type="button" role="tab" aria-selected="true" data-tab="call">15-minute intake call</button><button type="button" role="tab" aria-selected="false" data-tab="req">Request an assessment</button></div>
+      <div class="pane" id="pane-call">
+        <div class="full"><label>Day</label><div class="picks" id="days"></div></div>
+        <div class="full"><label>Time (Eastern)</label><div class="picks t" id="slots"></div></div>
+        <div><label for="cn">Name <i>*</i></label><input id="cn" autocomplete="name"></div>
+        <div><label for="ce">Email <i>*</i></label><input id="ce" type="email" autocomplete="email"></div>
+        <div class="full"><label for="cp">Phone</label><input id="cp" type="tel" autocomplete="tel"></div>
+      </div>
+      <div class="pane" id="pane-req" hidden>
+        <div><label for="fn">First name <i>*</i></label><input id="fn" autocomplete="given-name"></div>
+        <div><label for="ln">Last name <i>*</i></label><input id="ln" autocomplete="family-name"></div>
+        <div><label for="em">Email <i>*</i></label><input id="em" type="email" autocomplete="email"></div>
+        <div><label for="ph">Phone</label><input id="ph" type="tel" autocomplete="tel"></div>
+        <div><label for="ci">City <i>*</i></label><input id="ci" autocomplete="address-level2"></div>
+        <div><label for="st">State <i>*</i></label><input id="st" maxlength="20" autocomplete="address-level1"></div>
+        <div class="full"><label for="help">What can we help with? <i>*</i></label>
+          <select id="help"><option value="">Choose one</option><option>Field assessment</option><option>Virtual assessment</option><option>Sales or rental assessment</option><option>Consulting on a project</option><option>Not sure yet</option></select></div>
+        <details class="full"><summary>Tell us about the home (optional, helps Joe prepare)</summary>
+          <div class="inner">
+            <div><label for="q1">Any water damage history?</label><input id="q1"></div>
+            <div><label for="q2">Any recent water intrusion events?</label><input id="q2"></div>
+            <div><label for="q3">Any prior remediation efforts?</label><input id="q3"></div>
+            <div><label for="q4">Age of the home</label><input id="q4"></div>
+            <div style="grid-column:1/-1"><label for="q5">Health concerns you think may be linked to your environment?</label><textarea id="q5"></textarea></div>
+          </div></details>
+        <div class="full"><label for="msg">Message <i>*</i></label><textarea id="msg"></textarea></div>
+        <div class="full"><label for="src">How did you hear about us?</label><input id="src"></div>
+      </div>
+      <div class="full" id="formnote" role="status"></div>
+      <div class="full"><button class="btn btn-ink" type="submit" id="sub">Schedule this call</button></div>
+    </form>
+  </div>
+</section>
+</main>
+
+<dialog id="dlg" aria-labelledby="dlg-t"><div class="dlg"><button class="dlg-x" id="dlg-x" aria-label="Close">×</button><span class="label" id="dlg-c"></span><h3 id="dlg-t"></h3><div id="dlg-h"></div><div class="dlg-foot" id="dlg-f"></div></div></dialog>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div><a class="brand" href="#top"><svg viewBox="0 0 34 34" fill="none" aria-hidden="true"><path d="M17 3 3 14v17h28V14L17 3Z" stroke="#f4f0e7" stroke-width="1.5" stroke-linejoin="round"/><circle cx="17" cy="20" r="5.5" stroke="#d9f26b" stroke-width="1.5"/><circle cx="17" cy="20" r="1.6" fill="#d9f26b"/></svg><span><b>JP Reiss</b><small>Environmental Group</small></span></a>
+        <p style="margin-top:16px;max-width:34ch">Research-backed solutions for indoor environmental quality. Serving the East Coast and beyond.</p></div>
+      <div><h4>Services</h4><ul><li><a href="#assessments">Assessments</a></li><li><a href="#testing">Testing guide</a></li><li><a href="#consulting">Consulting</a></li></ul></div>
+      <div><h4>Learn</h4><ul><li><a href="#about">About Joe</a></li><li><a href="#process">The process</a></li><li><a href="#research">Research</a></li><li><a href="#recommendations">Recommendations</a></li></ul></div>
+      <div><h4>Contact</h4><ul><li>info@jpreissjr.com</li><li><a href="https://www.linkedin.com/in/joseph-p-reiss-59628a225/">LinkedIn</a></li></ul></div>
+    </div>
+    <div class="fine"><span>© 2026 JP Reiss Environmental Group</span><span>Option D · combined preview by Carolina Redesign</span></div>
+  </div>
+</footer>
+<script>
+(function(){
+  var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return [].slice.call((r||document).querySelectorAll(s))};
+  var nav=$('#nav'),menu=$('#menu'),burger=$('#burger');
+  function onScroll(){nav.classList.toggle('scrolled',window.scrollY>30)}
+  window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+  burger.addEventListener('click',function(){var o=menu.classList.toggle('open');burger.setAttribute('aria-expanded',o);nav.classList.add('scrolled')});
+  menu.addEventListener('click',function(e){if(e.target.tagName==='A')menu.classList.remove('open')});
+
+  var zones={
+    attic:['Zone 1 of 5','Attic and roof line','Roof leaks, poor ventilation and condensation often start here, out of sight, and work downward.'],
+    wall:['Zone 2 of 5','Wall, floor and ceiling cavities','Hidden moisture inside cavities can support growth you never see. Cavity air sampling is used selectively to check.'],
+    bath:['Zone 3 of 5','Kitchens and baths','Plumbing leaks and daily humidity. Visible suspect growth can be swabbed to confirm the source.'],
+    hvac:['Zone 4 of 5','HVAC and ductwork','Ventilation systems move whatever is in the house through every room. Settled dust here is part of ERMI analysis.'],
+    base:['Zone 5 of 5','Basement and crawlspace','Water intrusion and ground moisture are among the most common root causes of whole-house problems.']
+  };
+  var hs=[].slice.call(document.querySelectorAll('.hs')),k=document.getElementById('ro-k'),t=document.getElementById('ro-t'),p=document.getElementById('ro-p'),auto=true,i=0;
+  function show(el){hs.forEach(function(h){h.classList.remove('on')});el.classList.add('on');var z=zones[el.dataset.k];k.textContent=z[0];t.textContent=z[1];p.textContent=z[2]}
+  hs.forEach(function(h){
+    function pick(){auto=false;show(h)}
+    h.addEventListener('click',pick);h.addEventListener('mouseenter',pick);
+    h.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();pick()}});
+  });
+  if(!window.matchMedia('(prefers-reduced-motion:reduce)').matches){setInterval(function(){if(!auto)return;i=(i+1)%hs.length;show(hs[i])},3200)}
+
+  var rv=$$('.rv');
+  if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.08});rv.forEach(function(r){io.observe(r)})}
+  else rv.forEach(function(r){r.classList.add('in')});
+
+  if(window.matchMedia('(min-width:961px)').matches)$('#credsd').open=true;
+
+  /* process accordion: one open at a time */
+  var accs=$$('.acc-btn');
+  accs.forEach(function(b){b.addEventListener('click',function(){
+    var open=b.getAttribute('aria-expanded')==='true';
+    accs.forEach(function(x){x.setAttribute('aria-expanded','false');$('#'+x.getAttribute('aria-controls')).classList.remove('open')});
+    if(!open){b.setAttribute('aria-expanded','true');$('#'+b.getAttribute('aria-controls')).classList.add('open')}
+  })});
+
+  /* testing guide: hover or click */
+  var T=[['Air sampling','Up to 1 week','Used selectively. Samples are collected from ambient areas within the home, within wall, floor or ceiling cavities and other isolated spaces to detect hidden mold potentially caused by moisture issues. Air sampling offers a moment-in-time snapshot and may not always confirm abnormal conditions.'],['Surface sampling','Up to 1 week','Swab samples are collected from visible areas of suspected mold growth to confirm contamination sources in specific locations.'],['ERMI','1–2 weeks','Analyzes settled dust from living areas, contents and ventilation systems to identify and quantify specific mold species. Ideal for detecting cross-contamination and water-damage-related mold types, especially in environments affecting immunocompromised individuals.'],['Mycotoxin sampling','Up to 2 weeks','Detects five groups of toxic compounds produced by molds: trichothecenes, gliotoxins, aflatoxins, ochratoxin A and zearalenone. These can severely impact health, especially in sensitive populations.'],['Endotoxin sampling','Up to 2 weeks','Identifies toxic components from the outer membranes of Gram-negative bacteria, often inhaled or ingested. Health effects vary based on dosage and exposure route.'],['Actinobacteria sampling','Up to 2 weeks','Targets actinomycetes, bacteria commonly found in water-damaged buildings. A scoring system compares levels to those typically found in non-damaged structures.']],tb=$$('.tg-btn');
+  function pickT(b){tb.forEach(function(x){x.setAttribute('aria-selected','false')});b.setAttribute('aria-selected','true');var t=T[+b.dataset.i];$('#tg-t').textContent=t[0];$('#tg-r').textContent='Results: '+t[1];$('#tg-d').textContent=t[2]}
+  tb.forEach(function(b){b.addEventListener('click',function(){pickT(b)});b.addEventListener('mouseenter',function(){if(window.matchMedia('(min-width:961px)').matches)pickT(b)});b.addEventListener('focus',function(){pickT(b)})});
+  pickT(tb[0]);
+
+  /* recommendation pop-outs */
+  var R={rem:{c:'Professionals',t:'Finding a remediator',h:'<p>Mold remediation is largely unregulated, and only a handful of states license it. Where there is no license requirement, look for a remediator certified by one of these organizations, and use their directories to find one near you:</p><ul><li><a href="https://www.acac.org/">American Council for Accredited Certification (ACAC.org)</a></li><li><a href="https://www.iicrc.org/">Institute of Inspection, Cleaning and Restoration Certification (IICRC.org)</a></li></ul>',u:''},deh:{c:'Moisture control',t:'Dehumidifiers',h:'<p>Keeping relative humidity in the 38–42% range greatly reduces the opportunity for microbial growth. Size the unit by the square footage and moisture level of the space. Basement units should hang about 12 inches below the ceiling, since humid air rises.</p><ul><li><b>Santa Fe</b>: standalone and whole-home</li><li><b>AprilAire</b>: whole-home</li><li><b>AlorAir</b>: standalone and whole-home</li></ul><p>A dehumidifier used before remediation should be taken apart and small-particle cleaned, or discarded, before it goes back into the home.</p>',u:''},pur:{c:'Air quality',t:'Air purifiers',h:'<p>A purifier needs a HEPA filter at minimum, ideally ULPA, to properly filter mold spores. Match the unit to the size of the room.</p><ul><li>Austin Air</li><li>Jaspr</li><li>IQAir</li><li>AirOasis</li><li>Winix</li></ul><p>On a budget, a Corsi-Rosenthal box is a low-cost way to improve indoor air. Any purifier used before remediation must be small-particle cleaned or discarded before reuse.</p>',u:''},vac:{c:'Cleaning',t:'True HEPA vacuums',h:'<p>Many vacuums have a HEPA filter but are not true HEPA vacuums. A true HEPA vacuum is a sealed system with airtight housing, so dust and allergens aren’t exhausted back into the room.</p><ul><li>Atrix hazardous particulate models</li><li>Miele, all models</li><li>Nilfisk GD930 Pro</li><li>Dyson Absolute models, including the V15 Detect, Cyclone V10, V8 and Gen5</li></ul>',u:''},cln:{c:'Cleaning',t:'Cleaning solutions',h:'<p>Keeping a clean, dust-free home is one of the most impactful things you can do for indoor air quality. With less dust, spores have less opportunity to attach and colonize. Use microfiber cloths with:</p><ul><li>Surfactants such as Dawn or Seventh Generation</li><li>Branch Basics cleaning solutions, where medical clearance is the goal</li></ul><p>Clients receive Joe’s full “Cleaning Your Home” guide after their assessment.</p>',u:''},wel:{c:'Air protection',t:'WelEssence',h:'<p>Natural indoor air protection for maintenance, and for the interim while waiting for remediation. WelEssence Spray is a food-grade, plant-based product with a slow-release action that keeps working on surfaces for up to 30 days. It can be used in HVAC systems and on surfaces within the home.</p>',u:'https://welessencelife.com/'},pyu:{c:'Air purification',t:'Pyure hydroxyl units',h:'<p>Purification units that use hydroxyls to naturally and safely sanitize indoor air, mimicking the way sunlight sanitizes the outdoor environment.</p>',u:'https://pyure.com/'}},dlg=$('#dlg');
+  $$('.rec').forEach(function(b){b.addEventListener('click',function(){
+    var r=R[b.dataset.dlg];$('#dlg-c').textContent=r.c;$('#dlg-t').textContent=r.t;$('#dlg-h').innerHTML=r.h;
+    $('#dlg-f').innerHTML=r.u?'<a class="btn btn-ink" href="'+r.u+'">Visit '+r.u.replace(/^https?:\/\//,'').replace(/\/$/,'')+' ↗</a>':'';
+    if(dlg.showModal)dlg.showModal();else dlg.setAttribute('open','');
+  })});
+  $('#dlg-x').addEventListener('click',function(){dlg.close()});
+  dlg.addEventListener('click',function(e){if(e.target===dlg)dlg.close()});
+
+  /* contact tabs */
+  var tabs=$$('.tabs button'),pc=$('#pane-call'),pr=$('#pane-req'),sub=$('#sub'),note=$('#formnote'),help=$('#help'),mode='call';
+  function setTab(m){mode=m;tabs.forEach(function(t){t.setAttribute('aria-selected',String(t.dataset.tab===m))});pc.hidden=m!=='call';pr.hidden=m!=='req';sub.textContent=m==='call'?'Schedule this call':'Send request';note.style.display='none'}
+  tabs.forEach(function(t){t.addEventListener('click',function(){setTab(t.dataset.tab)})});
+  $$('[data-tabgo]').forEach(function(a){a.addEventListener('click',function(){setTab(a.dataset.tabgo);if(a.dataset.prefill)help.value=a.dataset.prefill})});
+  var days=$('#days'),slots=$('#slots'),d=new Date(),n=0;
+  while(n<5){d.setDate(d.getDate()+1);if(d.getDay()===0||d.getDay()===6)continue;var b=document.createElement('button');b.type='button';b.setAttribute('aria-pressed',n===0?'true':'false');b.innerHTML=d.toLocaleDateString('en-US',{weekday:'short'})+'<br>'+d.toLocaleDateString('en-US',{month:'short',day:'numeric'});days.appendChild(b);n++}
+  ['9:00 AM','9:30 AM','10:00 AM','10:30 AM'].forEach(function(t,i){var b=document.createElement('button');b.type='button';b.textContent=t;b.setAttribute('aria-pressed',i===0?'true':'false');slots.appendChild(b)});
+  [days,slots].forEach(function(g){g.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;$$('button',g).forEach(function(x){x.setAttribute('aria-pressed','false')});b.setAttribute('aria-pressed','true')})});
+  $('#req').addEventListener('submit',function(e){
+    e.preventDefault();note.style.display='block';
+    var need=mode==='call'?['#cn','#ce']:['#fn','#ln','#em','#ci','#st','#help','#msg'];
+    var bad=need.map(function(s){return $(s)}).filter(function(f){return !f.value.trim()});
+    if(bad.length){note.textContent=mode==='call'?'Please add your name and email.':'Please complete the required fields, including city and state.';bad[0].focus();return}
+    note.textContent=mode==='call'?'Design preview: scheduling is not connected yet, so nothing was booked.':'Design preview: this form is not connected yet, so nothing was sent.';
+  });
+})();
+</script>
+</body>
+</html>
