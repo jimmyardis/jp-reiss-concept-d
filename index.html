@@ -266,6 +266,9 @@ footer a:hover{color:var(--glow)}
 .card.feature details li{color:rgba(244,240,231,.72)}
 .card.feature .best{color:var(--paper)}
 .card .go{margin-top:20px;font-size:.9rem;font-weight:600;text-decoration:none;border-bottom:1px solid currentColor;align-self:flex-start;padding-bottom:2px}
+.stackhead .sec-head{grid-template-columns:1fr;gap:16px}
+.stackhead .sec-head p{max-width:70ch}
+@media (min-width:961px){h2.oneline{white-space:nowrap;font-size:clamp(2rem,3.9vw,3.1rem)}}
 .price-line{margin-top:22px;padding:18px 24px;border:1px solid var(--line);border-radius:14px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;font-size:.95rem;color:var(--muted)}
 .price-line b{font:500 1.2rem var(--serif);color:var(--text)}
 /* accordion */
@@ -329,6 +332,10 @@ dialog::backdrop{background:rgba(13,31,27,.6);backdrop-filter:blur(3px)}
 .band h3{font-size:1.9rem;margin-bottom:8px}
 .band p{color:rgba(244,240,231,.74);max-width:60ch}
 /* contact tabs */
+.formwrap{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 18px 40px -26px rgba(13,31,27,.45)}
+.formwrap iframe{display:block;width:100%;height:820px;border:0}
+.contact h2{margin:18px 0 22px}
+.contact p{max-width:46ch;font-size:1.05rem}
 .tabs{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--ink);border-radius:999px;overflow:hidden;margin-bottom:6px}
 .tabs button{background:none;border:0;padding:12px 10px;font:500 .9rem var(--sans);cursor:pointer;color:var(--text)}
 .tabs button[aria-selected=true]{background:var(--ink);color:var(--paper)}
@@ -378,7 +385,7 @@ dialog::backdrop{background:rgba(13,31,27,.6);backdrop-filter:blur(3px)}
       <li><a href="#research">Research</a></li>
       <li><a href="#recommendations">Recommendations</a></li>
     </ul>
-    <a class="btn btn-glow" href="#contact" data-tabgo="call">Schedule intake call</a>
+    <a class="btn btn-glow" href="#contact">Contact us</a>
     <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 7h18M3 12h18M3 17h18"/></svg></button>
   </div>
 </header>
@@ -392,8 +399,8 @@ dialog::backdrop{background:rgba(13,31,27,.6);backdrop-filter:blur(3px)}
         <h1>Is your home affecting <em>your health?</em></h1>
         <p class="lede">Joseph P. Reiss, Jr. performs deep-dive assessments to investigate the hidden conditions inside buildings that may affect occupant health, including mold, bacteria and other biotoxins, and helps create a clear path forward.</p>
         <div class="cta-row">
-          <a class="btn btn-glow" href="#contact" data-tabgo="call">Schedule a 15-minute intake call <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
-          <a class="btn btn-line" href="#contact" data-tabgo="req">Request an assessment</a>
+          <a class="btn btn-glow" href="#contact">Request an assessment <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+          <a class="btn btn-line" href="#process">How it works</a>
         </div>
       </div>
       <div class="scan">
@@ -494,24 +501,24 @@ dialog::backdrop{background:rgba(13,31,27,.6);backdrop-filter:blur(3px)}
   </div>
 </section>
 
-<section id="assessments">
+<section id="assessments" class="stackhead">
   <div class="wrap">
     <div class="sec-head rv">
-      <div><span class="label">How we can help</span><h2>The right assessment. <em>For your situation.</em></h2></div>
+      <div><span class="label">How we can help</span><h2 class="oneline">The right assessment <em>for your situation.</em></h2></div>
       <p>From an on-site investigation to a remote conversation, start with the service that fits your needs.</p>
     </div>
     <div class="cards">
       <article class="card feature rv"><span class="label">On site</span><h3>Field assessment</h3><p>A hands-on evaluation of the property and building conditions, both exterior and interior.</p><p class="best"><b>Best for:</b> homes with suspected mold, water damage, odors, or unexplained health concerns.</p>
         <details><summary>What’s included</summary><ul><li>Comprehensive walkthrough focused on your areas of concern</li><li>Ventilation system located and assessed</li><li>Post-inspection follow-up email with details on next steps</li><li>Lab results call (if samples taken)</li><li>Written report and report call (if samples taken)</li></ul><p class="notinc"><b>Not included:</b> sampling and lab analysis. Joe may recommend samples during the visit. They are quoted separately and only proceed with your approval.</p></details>
-        <a class="go" href="#contact" data-tabgo="req" data-prefill="Field assessment">Request a field assessment</a></article>
+        <a class="go" href="#contact">Request a field assessment</a></article>
       <article class="card rv"><span class="label">Remote</span><h3>Virtual assessment</h3><p>Connect with Joe remotely to talk through your concerns, review what you’re seeing, and decide on the right next step.</p><p class="best"><b>Best for:</b> clients outside the travel area, those who prefer a video assessment to an in-person visit, and those who want to perform their own inspection led by a professional.</p>
         <details><summary>What’s included</summary><ul><li>Video consultation with Joe</li><li>Review of photos, history, and any existing reports</li><li>Guidance on whether on-site testing is needed</li></ul></details>
-        <a class="go" href="#contact" data-tabgo="req" data-prefill="Virtual assessment">Request a virtual assessment</a></article>
+        <a class="go" href="#contact">Request a virtual assessment</a></article>
       <article class="card rv"><span class="label">Property decisions</span><h3>Sales &amp; rental assessment</h3><p>Environmental insight before you buy, sell, or sign a lease, so you understand a property before you commit.</p><p class="best"><b>Best for:</b> anyone looking to buy or rent a home who is unsure of its conditions, and time-sensitive turnarounds during an inspection period.</p>
         <details><summary>What’s included</summary><ul><li>Assessment scheduled around your inspection or closing timeline</li><li>Evaluation of visible and hidden moisture and mold conditions</li><li>Findings you can use in your decision</li></ul></details>
-        <a class="go" href="#contact" data-tabgo="req" data-prefill="Sales or rental assessment">Talk about a property</a></article>
+        <a class="go" href="#contact">Talk about a property</a></article>
     </div>
-    <div class="price-line rv"><b>Field assessment packages starting at $1,295</b><span>Each assessment is scoped to the property: size, location, and residential or commercial use.</span></div>
+    <div class="price-line rv"><b>Field assessments starting at $1,295</b><span>Each assessment is scoped to the property: size, location, and residential or commercial use.</span></div>
   </div>
 </section>
 
@@ -522,7 +529,7 @@ dialog::backdrop{background:rgba(13,31,27,.6);backdrop-filter:blur(3px)}
       <p>Ten steps, in order. Select any step to see what it involves. Reminders and updates go out automatically along the way.</p>
     </div>
     <div class="acc rv">
-<div class="acc-item"><button class="acc-btn" aria-expanded="false" aria-controls="st1"><span class="n">01</span><h3>Schedule an intake call</h3><span class="tag soft">15 minutes</span><span class="chev" aria-hidden="true"></span></button><div class="acc-panel" id="st1"><p>Pick a weekday morning time online for a 15-minute intake call. Tell us what you’re seeing and we’ll confirm whether an assessment is the right step.</p></div></div>
+<div class="acc-item"><button class="acc-btn" aria-expanded="false" aria-controls="st1"><span class="n">01</span><h3>Get in touch</h3><span class="tag" style="visibility:hidden"></span><span class="chev" aria-hidden="true"></span></button><div class="acc-panel" id="st1"><p>Send us a few details through the contact form, or give us a call. We’ll follow up to talk through what you’re seeing and confirm whether an assessment is the right step.</p></div></div>
 <div class="acc-item"><button class="acc-btn" aria-expanded="false" aria-controls="st2"><span class="n">02</span><h3>Confirm your assessment</h3><span class="tag soft">Link from Allison</span><span class="chev" aria-hidden="true"></span></button><div class="acc-panel" id="st2"><p>We recommend the right assessment for your situation and confirm scope. Allison then sends your service agreement, already filled in with your details, along with a link to book your assessment date. Once your date is on the calendar you receive a payment link, and the assessment is paid before the visit.</p></div></div>
 <div class="acc-item"><button class="acc-btn" aria-expanded="false" aria-controls="st3"><span class="n">03</span><h3>Prepare your home</h3><span class="tag soft">Reminder sent</span><span class="chev" aria-hidden="true"></span></button><div class="acc-panel" id="st3"><p>A few simple steps make the results more accurate:</p><ul><li>Keep all windows closed for at least 24 hours beforehand</li><li>Turn off all air purifiers before the assessment begins</li><li>Clear everything from under sink cabinets so they can be inspected</li><li>Don’t schedule a house cleaning service on the day of the inspection</li></ul></div></div>
 <div class="acc-item"><button class="acc-btn" aria-expanded="false" aria-controls="st4"><span class="n">04</span><h3>Assessment day</h3><span class="tag soft">Arrival reminder</span><span class="chev" aria-hidden="true"></span></button><div class="acc-panel" id="st4"><p>Joe performs a deep-dive evaluation of the home, its building systems and the areas of concern, and recommends sampling based on what he finds. Nothing is sampled without your full understanding and approval.</p></div></div>
@@ -547,7 +554,7 @@ dialog::backdrop{background:rgba(13,31,27,.6);backdrop-filter:blur(3px)}
       <div class="tg-list" role="tablist" aria-label="Sampling methods">
 <button class="tg-btn" role="tab" aria-selected="true" data-i="0">Air sampling<small>Up to 1 week</small></button><div class="tg-inline">Used selectively. Samples are collected from ambient areas within the home, within wall, floor or ceiling cavities and other isolated spaces to detect hidden mold potentially caused by moisture issues. Air sampling offers a moment-in-time snapshot and may not always confirm abnormal conditions.</div>
 <button class="tg-btn" role="tab" aria-selected="false" data-i="1">Surface sampling<small>Up to 1 week</small></button><div class="tg-inline">Swab samples are collected from visible areas of suspected mold growth to confirm contamination sources in specific locations.</div>
-<button class="tg-btn" role="tab" aria-selected="false" data-i="2">ERMI<small>1–2 weeks</small></button><div class="tg-inline">Analyzes settled dust from living areas, contents and ventilation systems to identify and quantify specific mold species. Ideal for detecting cross-contamination and water-damage-related mold types, especially in environments affecting immunocompromised individuals.</div>
+<button class="tg-btn" role="tab" aria-selected="false" data-i="2">MSQPCR<small>1–2 weeks</small></button><div class="tg-inline">Analyzes settled dust from living areas, contents and ventilation systems to identify and quantify specific mold species. Ideal for detecting cross-contamination and water-damage-related mold types, especially in environments affecting immunocompromised individuals.</div>
 <button class="tg-btn" role="tab" aria-selected="false" data-i="3">Mycotoxin sampling<small>Up to 2 weeks</small></button><div class="tg-inline">Detects five groups of toxic compounds produced by molds: trichothecenes, gliotoxins, aflatoxins, ochratoxin A and zearalenone. These can severely impact health, especially in sensitive populations.</div>
 <button class="tg-btn" role="tab" aria-selected="false" data-i="4">Endotoxin sampling<small>Up to 2 weeks</small></button><div class="tg-inline">Identifies toxic components from the outer membranes of Gram-negative bacteria, often inhaled or ingested. Health effects vary based on dosage and exposure route.</div>
 <button class="tg-btn" role="tab" aria-selected="false" data-i="5">Actinobacteria sampling<small>Up to 2 weeks</small></button><div class="tg-inline">Targets actinomycetes, bacteria commonly found in water-damaged buildings. A scoring system compares levels to those typically found in non-damaged structures.</div>
@@ -602,55 +609,20 @@ dialog::backdrop{background:rgba(13,31,27,.6);backdrop-filter:blur(3px)}
 <button class="rec" data-dlg="pyu"><span>Air purification</span>Pyure hydroxyl units<em>Open ↗</em></button>
     </div>
     <p class="disclaimer rv">These recommendations come from Joe’s professional experience in the field. He provides no guarantee of results for any product, and they are not a substitute for the advice of a medical practitioner. Follow each product’s instructions for best results.</p>
-    <div class="band rv" id="consulting"><div><h3>Keep Joe <em>in your corner.</em></h3><p>A full assessment includes your results call, written report and report call. If you’d like Joe involved after that, or need an expert on a project, consulting is available by the hour or on retainer.</p></div><a class="btn btn-glow" href="#contact" data-tabgo="req" data-prefill="Consulting on a project">Ask about consulting</a></div>
+    <div class="band rv" id="consulting"><div><h3>Keep Joe <em>in your corner.</em></h3><p>A full assessment includes your results call, written report and report call. If you’d like Joe involved after that, or need an expert on a project, consulting is available by the hour or on retainer.</p></div><a class="btn btn-glow" href="#contact">Ask about consulting</a></div>
   </div>
 </section>
 
 <section class="contact" id="contact" style="background:var(--bone)">
   <div class="wrap contact-grid">
     <div class="rv">
-      <span class="label">Get started</span>
-      <h2>Start with <em>a conversation.</em></h2>
-      <p>Schedule a 15-minute intake call, or send us the details and we’ll recommend the right assessment.</p>
-      <div class="who">
-        <div><span>Scheduling</span><b>Allison</b><br>Scheduling &amp; Activity Coordinator</div>
-        <div><span>Email</span><b><a href="mailto:info@jpreissjr.com">info@jpreissjr.com</a></b></div>
-        <div><span>Payment</span>Cash, Zelle, Venmo and checks</div>
-        <div><span>Assessment dates</span>Once your assessment is confirmed, Allison sends you a link to book the date.</div>
-      </div>
+      <span class="label">Contact JP Reiss Environmental Group</span>
+      <h2>We look forward <em>to hearing from you.</em></h2>
+      <p>Share a few details about your home and what you’re noticing, and we’ll follow up with next steps, availability, and a plan that fits your situation.</p>
     </div>
-    <form id="req" class="rv" novalidate>
-      <div class="tabs" role="tablist"><button type="button" role="tab" aria-selected="true" data-tab="call">15-minute intake call</button><button type="button" role="tab" aria-selected="false" data-tab="req">Request an assessment</button></div>
-      <div class="pane" id="pane-call">
-        <div class="full"><label>Day</label><div class="picks" id="days"></div></div>
-        <div class="full"><label>Time (Eastern)</label><div class="picks t" id="slots"></div></div>
-        <div><label for="cn">Name <i>*</i></label><input id="cn" autocomplete="name"></div>
-        <div><label for="ce">Email <i>*</i></label><input id="ce" type="email" autocomplete="email"></div>
-        <div class="full"><label for="cp">Phone</label><input id="cp" type="tel" autocomplete="tel"></div>
-      </div>
-      <div class="pane" id="pane-req" hidden>
-        <div><label for="fn">First name <i>*</i></label><input id="fn" autocomplete="given-name"></div>
-        <div><label for="ln">Last name <i>*</i></label><input id="ln" autocomplete="family-name"></div>
-        <div><label for="em">Email <i>*</i></label><input id="em" type="email" autocomplete="email"></div>
-        <div><label for="ph">Phone</label><input id="ph" type="tel" autocomplete="tel"></div>
-        <div><label for="ci">City <i>*</i></label><input id="ci" autocomplete="address-level2"></div>
-        <div><label for="st">State <i>*</i></label><input id="st" maxlength="20" autocomplete="address-level1"></div>
-        <div class="full"><label for="help">What can we help with? <i>*</i></label>
-          <select id="help"><option value="">Choose one</option><option>Field assessment</option><option>Virtual assessment</option><option>Sales or rental assessment</option><option>Consulting on a project</option><option>Not sure yet</option></select></div>
-        <details class="full"><summary>Tell us about the home (optional, helps Joe prepare)</summary>
-          <div class="inner">
-            <div><label for="q1">Any water damage history?</label><input id="q1"></div>
-            <div><label for="q2">Any recent water intrusion events?</label><input id="q2"></div>
-            <div><label for="q3">Any prior remediation efforts?</label><input id="q3"></div>
-            <div><label for="q4">Age of the home</label><input id="q4"></div>
-            <div style="grid-column:1/-1"><label for="q5">Health concerns you think may be linked to your environment?</label><textarea id="q5"></textarea></div>
-          </div></details>
-        <div class="full"><label for="msg">Message <i>*</i></label><textarea id="msg"></textarea></div>
-        <div class="full"><label for="src">How did you hear about us?</label><input id="src"></div>
-      </div>
-      <div class="full" id="formnote" role="status"></div>
-      <div class="full"><button class="btn btn-ink" type="submit" id="sub">Schedule this call</button></div>
-    </form>
+    <div class="formwrap rv">
+      <iframe src="https://forms.monday.com/forms/embed/7debc2b3a169da99722b7221de780ae8?r=use1" title="Contact JP Reiss Environmental Group" loading="lazy"></iframe>
+    </div>
   </div>
 </section>
 </main>
@@ -664,7 +636,7 @@ dialog::backdrop{background:rgba(13,31,27,.6);backdrop-filter:blur(3px)}
         <p style="margin-top:16px;max-width:34ch">Research-backed solutions for indoor environmental quality. Serving the East Coast and beyond.</p></div>
       <div><h4>Services</h4><ul><li><a href="#assessments">Assessments</a></li><li><a href="#testing">Testing guide</a></li><li><a href="#consulting">Consulting</a></li></ul></div>
       <div><h4>Learn</h4><ul><li><a href="#about">About Joe</a></li><li><a href="#process">The process</a></li><li><a href="#research">Research</a></li><li><a href="#recommendations">Recommendations</a></li></ul></div>
-      <div><h4>Contact</h4><ul><li>info@jpreissjr.com</li><li><a href="https://www.linkedin.com/in/joseph-p-reiss-59628a225/">LinkedIn</a></li></ul></div>
+      <div><h4>Contact</h4><ul><li><a href="#contact">Contact form</a></li><li><a href="https://www.linkedin.com/in/joseph-p-reiss-59628a225/">LinkedIn</a></li></ul></div>
     </div>
     <div class="fine"><span>© 2026 JP Reiss Environmental Group</span><span>Option D · combined preview by Carolina Redesign</span></div>
   </div>
@@ -682,7 +654,7 @@ dialog::backdrop{background:rgba(13,31,27,.6);backdrop-filter:blur(3px)}
     attic:['Zone 1 of 5','Attic and roof line','Roof leaks, poor ventilation and condensation often start here, out of sight, and work downward.'],
     wall:['Zone 2 of 5','Wall, floor and ceiling cavities','Hidden moisture inside cavities can support growth you never see. Cavity air sampling is used selectively to check.'],
     bath:['Zone 3 of 5','Kitchens and baths','Plumbing leaks and daily humidity. Visible suspect growth can be swabbed to confirm the source.'],
-    hvac:['Zone 4 of 5','HVAC and ductwork','Ventilation systems move whatever is in the house through every room. Settled dust here is part of ERMI analysis.'],
+    hvac:['Zone 4 of 5','HVAC and ductwork','Ventilation systems move whatever is in the house through every room. Settled dust here is part of MSQPCR analysis.'],
     base:['Zone 5 of 5','Basement and crawlspace','Water intrusion and ground moisture are among the most common root causes of whole-house problems.']
   };
   var hs=[].slice.call(document.querySelectorAll('.hs')),k=document.getElementById('ro-k'),t=document.getElementById('ro-t'),p=document.getElementById('ro-p'),auto=true,i=0;
@@ -709,7 +681,7 @@ dialog::backdrop{background:rgba(13,31,27,.6);backdrop-filter:blur(3px)}
   })});
 
   /* testing guide: hover or click */
-  var T=[['Air sampling','Up to 1 week','Used selectively. Samples are collected from ambient areas within the home, within wall, floor or ceiling cavities and other isolated spaces to detect hidden mold potentially caused by moisture issues. Air sampling offers a moment-in-time snapshot and may not always confirm abnormal conditions.'],['Surface sampling','Up to 1 week','Swab samples are collected from visible areas of suspected mold growth to confirm contamination sources in specific locations.'],['ERMI','1–2 weeks','Analyzes settled dust from living areas, contents and ventilation systems to identify and quantify specific mold species. Ideal for detecting cross-contamination and water-damage-related mold types, especially in environments affecting immunocompromised individuals.'],['Mycotoxin sampling','Up to 2 weeks','Detects five groups of toxic compounds produced by molds: trichothecenes, gliotoxins, aflatoxins, ochratoxin A and zearalenone. These can severely impact health, especially in sensitive populations.'],['Endotoxin sampling','Up to 2 weeks','Identifies toxic components from the outer membranes of Gram-negative bacteria, often inhaled or ingested. Health effects vary based on dosage and exposure route.'],['Actinobacteria sampling','Up to 2 weeks','Targets actinomycetes, bacteria commonly found in water-damaged buildings. A scoring system compares levels to those typically found in non-damaged structures.']],tb=$$('.tg-btn');
+  var T=[['Air sampling','Up to 1 week','Used selectively. Samples are collected from ambient areas within the home, within wall, floor or ceiling cavities and other isolated spaces to detect hidden mold potentially caused by moisture issues. Air sampling offers a moment-in-time snapshot and may not always confirm abnormal conditions.'],['Surface sampling','Up to 1 week','Swab samples are collected from visible areas of suspected mold growth to confirm contamination sources in specific locations.'],['MSQPCR','1–2 weeks','Analyzes settled dust from living areas, contents and ventilation systems to identify and quantify specific mold species. Ideal for detecting cross-contamination and water-damage-related mold types, especially in environments affecting immunocompromised individuals.'],['Mycotoxin sampling','Up to 2 weeks','Detects five groups of toxic compounds produced by molds: trichothecenes, gliotoxins, aflatoxins, ochratoxin A and zearalenone. These can severely impact health, especially in sensitive populations.'],['Endotoxin sampling','Up to 2 weeks','Identifies toxic components from the outer membranes of Gram-negative bacteria, often inhaled or ingested. Health effects vary based on dosage and exposure route.'],['Actinobacteria sampling','Up to 2 weeks','Targets actinomycetes, bacteria commonly found in water-damaged buildings. A scoring system compares levels to those typically found in non-damaged structures.']],tb=$$('.tg-btn');
   function pickT(b){tb.forEach(function(x){x.setAttribute('aria-selected','false')});b.setAttribute('aria-selected','true');var t=T[+b.dataset.i];$('#tg-t').textContent=t[0];$('#tg-r').textContent='Results: '+t[1];$('#tg-d').textContent=t[2]}
   tb.forEach(function(b){b.addEventListener('click',function(){pickT(b)});b.addEventListener('mouseenter',function(){if(window.matchMedia('(min-width:961px)').matches)pickT(b)});b.addEventListener('focus',function(){pickT(b)})});
   pickT(tb[0]);
@@ -724,22 +696,6 @@ dialog::backdrop{background:rgba(13,31,27,.6);backdrop-filter:blur(3px)}
   $('#dlg-x').addEventListener('click',function(){dlg.close()});
   dlg.addEventListener('click',function(e){if(e.target===dlg)dlg.close()});
 
-  /* contact tabs */
-  var tabs=$$('.tabs button'),pc=$('#pane-call'),pr=$('#pane-req'),sub=$('#sub'),note=$('#formnote'),help=$('#help'),mode='call';
-  function setTab(m){mode=m;tabs.forEach(function(t){t.setAttribute('aria-selected',String(t.dataset.tab===m))});pc.hidden=m!=='call';pr.hidden=m!=='req';sub.textContent=m==='call'?'Schedule this call':'Send request';note.style.display='none'}
-  tabs.forEach(function(t){t.addEventListener('click',function(){setTab(t.dataset.tab)})});
-  $$('[data-tabgo]').forEach(function(a){a.addEventListener('click',function(){setTab(a.dataset.tabgo);if(a.dataset.prefill)help.value=a.dataset.prefill})});
-  var days=$('#days'),slots=$('#slots'),d=new Date(),n=0;
-  while(n<5){d.setDate(d.getDate()+1);if(d.getDay()===0||d.getDay()===6)continue;var b=document.createElement('button');b.type='button';b.setAttribute('aria-pressed',n===0?'true':'false');b.innerHTML=d.toLocaleDateString('en-US',{weekday:'short'})+'<br>'+d.toLocaleDateString('en-US',{month:'short',day:'numeric'});days.appendChild(b);n++}
-  ['9:00 AM','9:30 AM','10:00 AM','10:30 AM'].forEach(function(t,i){var b=document.createElement('button');b.type='button';b.textContent=t;b.setAttribute('aria-pressed',i===0?'true':'false');slots.appendChild(b)});
-  [days,slots].forEach(function(g){g.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;$$('button',g).forEach(function(x){x.setAttribute('aria-pressed','false')});b.setAttribute('aria-pressed','true')})});
-  $('#req').addEventListener('submit',function(e){
-    e.preventDefault();note.style.display='block';
-    var need=mode==='call'?['#cn','#ce']:['#fn','#ln','#em','#ci','#st','#help','#msg'];
-    var bad=need.map(function(s){return $(s)}).filter(function(f){return !f.value.trim()});
-    if(bad.length){note.textContent=mode==='call'?'Please add your name and email.':'Please complete the required fields, including city and state.';bad[0].focus();return}
-    note.textContent=mode==='call'?'Design preview: scheduling is not connected yet, so nothing was booked.':'Design preview: this form is not connected yet, so nothing was sent.';
-  });
 })();
 </script>
 </body>
